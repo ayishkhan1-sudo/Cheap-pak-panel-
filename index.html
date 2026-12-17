@@ -6,129 +6,191 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cheap Pak Panel</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#f3f5fa;color:#202b45}
-header{background:#111c35;color:white;padding:20px}
-header h2{color:#35d6a1}
-nav{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px}
-nav a{color:white;text-decoration:none;font-size:14px}
-.container{max-width:1000px;margin:auto;padding:22px}
-.hero{background:linear-gradient(120deg,#14213d,#176b68);color:white;padding:30px;border-radius:15px;margin-bottom:22px}
-.hero h1{font-size:27px;margin-bottom:10px}
-.hero p{color:#d7e9e7}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}
-.stat,.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
-.stat h3{color:#159c78;font-size:23px;margin-top:8px}
-.card{margin-bottom:18px}
-.card h2{margin-bottom:15px;font-size:20px}
-label{display:block;margin:13px 0 7px;font-weight:bold}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;font-size:15px;background:white}
-button{background:#159c78;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:15px;width:100%}
-button:hover{background:#08785d}
-.service{padding:13px;background:#f4f7fb;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;gap:10px}
-footer{text-align:center;padding:25px;color:#777}
-.hidden{display:none}
-@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#172033}
+header{background:#101b35;color:white;padding:22px;text-align:center}
+header h1{margin:0;color:#42d6a4}
+main{max-width:480px;margin:30px auto;padding:15px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 4px 20px #00000012;margin-bottom:18px}
+h2{text-align:center;margin-top:0}
+input,button{width:100%;padding:13px;margin:8px 0;border-radius:8px;font-size:15px}
+input{border:1px solid #ccd2df}
+button{border:0;background:#12a879;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#172744}
+button:disabled{opacity:.6}
+.switch{text-align:center;color:#087cba;cursor:pointer}
+#message{text-align:center;font-size:14px;overflow-wrap:anywhere}
+#dashboard{display:none}
+.small{text-align:center;color:#697386;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
-<h2>CHEAP PAK PANEL</h2>
-<p>Pakistan's Social Media Services Panel</p>
-<nav>
-<a href="#home">Home</a>
-<a href="#services">Services</a>
-<a href="#order">New Order</a>
-<a href="#login">Login</a>
-</nav>
+<h1>CHEAP PAK PANEL</h1>
+<p>Pakistan Social Media Services</p>
 </header>
 
-<div class="container" id="home">
+<main>
+<section class="card" id="authBox">
+<h2 id="formTitle">Create Account</h2>
 
-<div class="hero">
-<h1>Welcome to Cheap Pak Panel</h1>
-<p>Grow Your Social Media With Affordable Services</p>
-</div>
+<form id="signupForm">
+<input id="name" type="text" placeholder="Your Name" required>
+<input id="signupEmail" type="email" placeholder="Email Address" required>
+<input id="signupPassword" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required>
+<button type="submit">Create Account</button>
+</form>
 
-<div class="stats">
-<div class="stat">Total Services<h3>100+</h3></div>
-<div class="stat">Platforms<h3>3+</h3></div>
-<div class="stat">Support<h3>24/7</h3></div>
-<div class="stat">Prices<h3>Low</h3></div>
-</div>
+<form id="loginForm" style="display:none">
+<input id="loginEmail" type="email" placeholder="Email Address" required>
+<input id="loginPassword" type="password" placeholder="Password" required>
+<button type="submit">Login</button>
+</form>
 
-<section class="card" id="login">
-<h2>Customer Login</h2>
-<label>Email Address</label>
-<input type="email" id="email" placeholder="Enter your email">
-<label>Password</label>
-<input type="password" id="password" placeholder="Enter password">
-<button onclick="login()">Login</button>
-<p id="loginMessage" style="margin-top:12px"></p>
-<p style="margin-top:12px">Demo interface only. Real accounts require a secure backend.</p>
+<p class="switch" id="switchForm">Already have an account? Login</p>
+<p id="message"></p>
+<p class="small">Your account is secured with Firebase Authentication.</p>
 </section>
 
-<section class="card" id="services">
-<h2>Our Services</h2>
-<div class="service"><span>Instagram Services</span><b>View</b></div>
-<div class="service"><span>TikTok Services</span><b>View</b></div>
-<div class="service"><span>YouTube Services</span><b>View</b></div>
-<div class="service"><span>Facebook Services</span><b>View</b></div>
+<section class="card" id="dashboard">
+<h2>Welcome to Cheap Pak Panel!</h2>
+<p id="userName"></p>
+<p id="userEmail"></p>
+<p class="small">Your account has been created successfully.</p>
+<button class="secondary" id="logoutBtn">Logout</button>
 </section>
+</main>
 
-<section class="card" id="order">
-<h2>Place New Order</h2>
-<label>Select Platform</label>
-<select id="platform">
-<option>Instagram</option>
-<option>TikTok</option>
-<option>YouTube</option>
-<option>Facebook</option>
-</select>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
-<label>Select Service</label>
-<select id="service">
-<option>Followers</option>
-<option>Likes</option>
-<option>Views</option>
-<option>Subscribers</option>
-</select>
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
-<label>Post or Profile Link</label>
-<input type="url" id="link" placeholder="Paste your link here">
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-<label>Quantity</label>
-<input type="number" id="quantity" min="1" placeholder="Enter quantity">
+const firebaseConfig = {
+  apiKey: "AIzaSyBDI7VYFIcLKn3HXUOHbtW6Br-g786D66I",
+  authDomain: "chep-pak-panel.firebaseapp.com",
+  projectId: "chep-pak-panel",
+  storageBucket: "chep-pak-panel.firebasestorage.app",
+  messagingSenderId: "925231388169",
+  appId: "1:925231388169:web:4e185d5e1aba4b07210ad8"
+};
 
-<button onclick="placeOrder()">Submit Order</button>
-<p id="orderMessage" style="margin-top:12px"></p>
-</section>
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-</div>
+const authBox = document.getElementById("authBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const signupForm = document.getElementById("signupForm");
+const loginForm = document.getElementById("loginForm");
 
-<footer>
-© 2026 Cheap Pak Panel | All Rights Reserved
-</footer>
-
-<script>
-function login(){
-document.getElementById("loginMessage").innerText=
-"Demo only: Connect a secure login backend to activate accounts.";
+function showMessage(text, error = false) {
+  message.textContent = text;
+  message.style.color = error ? "red" : "green";
 }
-function placeOrder(){
-let platform=document.getElementById("platform").value;
-let service=document.getElementById("service").value;
-let link=document.getElementById("link").value.trim();
-let quantity=document.getElementById("quantity").value;
-let message=document.getElementById("orderMessage");
 
-if(!link || !quantity || Number(quantity)<1){
-message.innerText="Please enter a valid link and quantity.";
-return;
-}
-message.innerText="Demo only: Order form received on this page. No real order has been submitted.";
-}
+document.getElementById("switchForm").addEventListener("click", () => {
+  const isSignup = signupForm.style.display !== "none";
+
+  signupForm.style.display = isSignup ? "none" : "block";
+  loginForm.style.display = isSignup ? "block" : "none";
+
+  document.getElementById("formTitle").textContent =
+    isSignup ? "Customer Login" : "Create Account";
+
+  document.getElementById("switchForm").textContent =
+    isSignup ? "New customer? Create account" : "Already have an account? Login";
+
+  showMessage("");
+});
+
+signupForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  showMessage("Creating your account...");
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+
+    await updateProfile(result.user, { displayName: name });
+
+    await setDoc(doc(db, "users", result.user.uid), {
+      name: name,
+      email: email,
+      createdAt: serverTimestamp()
+    });
+
+    showMessage("Account created successfully!");
+  } catch (error) {
+    showMessage(error.message, true);
+  }
+});
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  showMessage("Logging in...");
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    showMessage("Login successful!");
+  } catch (error) {
+    showMessage(error.message, true);
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  showMessage("You have logged out.");
+});
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    authBox.style.display = "none";
+    dashboard.style.display = "block";
+
+    document.getElementById("userEmail").textContent =
+      "Email: " + user.email;
+
+    try {
+      const userDoc = await getDoc(doc(db, "users", user.uid));
+      const name = userDoc.exists()
+        ? userDoc.data().name
+        : user.displayName || "Customer";
+
+      document.getElementById("userName").textContent =
+        "Name: " + name;
+    } catch (error) {
+      document.getElementById("userName").textContent =
+        "Welcome, " + (user.displayName || "Customer");
+    }
+  } else {
+    authBox.style.display = "block";
+    dashboard.style.display = "none";
+  }
+});
 </script>
 </body>
 </html>
