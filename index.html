@@ -1,10 +1,134 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Cheap Pak Panel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheap Pak Panel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f3f5fa;color:#202b45}
+header{background:#111c35;color:white;padding:20px}
+header h2{color:#35d6a1}
+nav{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.container{max-width:1000px;margin:auto;padding:22px}
+.hero{background:linear-gradient(120deg,#14213d,#176b68);color:white;padding:30px;border-radius:15px;margin-bottom:22px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#d7e9e7}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}
+.stat,.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
+.stat h3{color:#159c78;font-size:23px;margin-top:8px}
+.card{margin-bottom:18px}
+.card h2{margin-bottom:15px;font-size:20px}
+label{display:block;margin:13px 0 7px;font-weight:bold}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;font-size:15px;background:white}
+button{background:#159c78;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:15px;width:100%}
+button:hover{background:#08785d}
+.service{padding:13px;background:#f4f7fb;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;gap:10px}
+footer{text-align:center;padding:25px;color:#777}
+.hidden{display:none}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
 </head>
 <body>
-    <h1>Welcome to Cheap Pak Panel</h1>
-    <p>Your Social Media Marketing Panel</p>
+
+<header>
+<h2>CHEAP PAK PANEL</h2>
+<p>Pakistan's Social Media Services Panel</p>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#order">New Order</a>
+<a href="#login">Login</a>
+</nav>
+</header>
+
+<div class="container" id="home">
+
+<div class="hero">
+<h1>Welcome to Cheap Pak Panel</h1>
+<p>Grow Your Social Media With Affordable Services</p>
+</div>
+
+<div class="stats">
+<div class="stat">Total Services<h3>100+</h3></div>
+<div class="stat">Platforms<h3>3+</h3></div>
+<div class="stat">Support<h3>24/7</h3></div>
+<div class="stat">Prices<h3>Low</h3></div>
+</div>
+
+<section class="card" id="login">
+<h2>Customer Login</h2>
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password">
+<button onclick="login()">Login</button>
+<p id="loginMessage" style="margin-top:12px"></p>
+<p style="margin-top:12px">Demo interface only. Real accounts require a secure backend.</p>
+</section>
+
+<section class="card" id="services">
+<h2>Our Services</h2>
+<div class="service"><span>Instagram Services</span><b>View</b></div>
+<div class="service"><span>TikTok Services</span><b>View</b></div>
+<div class="service"><span>YouTube Services</span><b>View</b></div>
+<div class="service"><span>Facebook Services</span><b>View</b></div>
+</section>
+
+<section class="card" id="order">
+<h2>Place New Order</h2>
+<label>Select Platform</label>
+<select id="platform">
+<option>Instagram</option>
+<option>TikTok</option>
+<option>YouTube</option>
+<option>Facebook</option>
+</select>
+
+<label>Select Service</label>
+<select id="service">
+<option>Followers</option>
+<option>Likes</option>
+<option>Views</option>
+<option>Subscribers</option>
+</select>
+
+<label>Post or Profile Link</label>
+<input type="url" id="link" placeholder="Paste your link here">
+
+<label>Quantity</label>
+<input type="number" id="quantity" min="1" placeholder="Enter quantity">
+
+<button onclick="placeOrder()">Submit Order</button>
+<p id="orderMessage" style="margin-top:12px"></p>
+</section>
+
+</div>
+
+<footer>
+© 2026 Cheap Pak Panel | All Rights Reserved
+</footer>
+
+<script>
+function login(){
+document.getElementById("loginMessage").innerText=
+"Demo only: Connect a secure login backend to activate accounts.";
+}
+function placeOrder(){
+let platform=document.getElementById("platform").value;
+let service=document.getElementById("service").value;
+let link=document.getElementById("link").value.trim();
+let quantity=document.getElementById("quantity").value;
+let message=document.getElementById("orderMessage");
+
+if(!link || !quantity || Number(quantity)<1){
+message.innerText="Please enter a valid link and quantity.";
+return;
+}
+message.innerText="Demo only: Order form received on this page. No real order has been submitted.";
+}
+</script>
 </body>
 </html>
