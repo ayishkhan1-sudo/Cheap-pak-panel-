@@ -119,9 +119,9 @@ import {
 
 import {
  getFirestore, doc, setDoc, addDoc,
- collection, serverTimestamp
+ collection, serverTimestamp,
+ getDocs, updateDoc, query, orderBy
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
 const firebaseConfig = {
  apiKey: "AIzaSyBDI7VYFIcLKn3HXUOHbtW6Br-g786D66I",
  authDomain: "chep-pak-panel.firebaseapp.com",
