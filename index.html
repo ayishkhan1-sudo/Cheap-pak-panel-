@@ -200,6 +200,13 @@ onAuthStateChanged(auth,user=>{
  document.getElementById("dashboard").style.display=user?"block":"none";
 
  if(user){
+const adminPanel = document.getElementById("adminPanel");
+
+if(user.uid === "HaOYYJaqCfTUBioO24YgMxO1vN22"){
+  adminPanel.style.display = "block";
+} else {
+  adminPanel.style.display = "none";
+}
   document.getElementById("userName").textContent=
    "Name: "+(user.displayName||"Customer");
   document.getElementById("userEmail").textContent=
