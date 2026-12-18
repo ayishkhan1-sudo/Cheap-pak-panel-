@@ -53,7 +53,12 @@ button{border:0;background:#0da77a;color:white;font-weight:bold;cursor:pointer}
 </section>
 
 <section id="dashboard">
-<div class="card">
+<div class="card" id="adminPanel" style="display:none;">
+<h2>Admin Dashboard</h2>
+<h3>All Customer Orders</h3>
+<div id="adminOrders">Loading orders...</div>
+</div>
+ <div class="card">
 <h2>Welcome to Cheap Pak Panel!</h2>
 <p id="userName"></p>
 <p id="userEmail"></p>
@@ -200,6 +205,12 @@ onAuthStateChanged(auth,user=>{
  document.getElementById("dashboard").style.display=user?"block":"none";
 
  if(user){
+const adminPanel = document.getElementById("adminPanel");
+if(user.uid === "HaOYYJaqCfTUBioO24YgMxO1vN22"){
+  adminPanel.style.display = "block";
+} else {
+  adminPanel.style.display = "none";
+}
   document.getElementById("userName").textContent=
    "Name: "+(user.displayName||"Customer");
   document.getElementById("userEmail").textContent=
